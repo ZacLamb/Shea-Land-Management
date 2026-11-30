@@ -50,7 +50,7 @@
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
-    }, { threshold: 0.08 });
+    }, { threshold: 0, rootMargin: '0px 0px -60px 0px' });
     document.querySelectorAll('.sec, .cta').forEach(function (s) { s.classList.add('rv'); io.observe(s); });
   }
 })();
