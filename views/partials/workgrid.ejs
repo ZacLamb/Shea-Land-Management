@@ -1,0 +1,8 @@
+<div class="work<%= locals.workCls ? ' ' + workCls : '' %>">
+  <% items.forEach(function (p) { %>
+  <a class="work__item" href="/images/projects/<%= p.file %>.jpg" data-lightbox data-cat="<%= p.cat %>" data-title="<%= p.title %>">
+    <img src="/images/projects/<%= p.file %>-sm.jpg" alt="<%= p.title %>" width="<%= p.w %>" height="<%= p.h %>" loading="lazy">
+    <span><%= p.title %></span>
+  </a>
+  <% }) %>
+</div>

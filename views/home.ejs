@@ -50,7 +50,7 @@
       <p>Cape Cod is sand, salt and wind. Patios settle when the base is thin. Plants burn when they face the water. Pines come down in a nor'easter. And a good share of lots sit within reach of a wetland buffer or a historic district.</p>
       <p>We plan every job around those facts, so what we build and plant is still right years from now.</p>
       <a class="more" href="/about">About Shea Land Management &rarr;</a>
-      <% if (pics.stone) { %><figure class="cape__shot"><img src="<%= pics.stone %>" alt="Dry-laid fieldstone wall and granite steps near the Cape Cod shore" width="1168" height="880" loading="lazy"><figcaption>Dry-laid fieldstone, the Cape's original hardscape</figcaption></figure><% } %>
+      <% if (pics.stone) { %><figure class="cape__shot"><img src="<%= pics.stone %>" alt="Close-up of a fieldstone wall built by Shea Land Management" width="973" height="973" loading="lazy"><figcaption>Fieldstone, fitted one stone at a time</figcaption></figure><% } %>
     </div>
     <ul class="notes">
       <li><b>Proper base work</b><span>Excavated, compacted in lifts and pitched for drainage under every patio, walk and wall.</span></li>
@@ -61,14 +61,15 @@
   </div>
 </section>
 
-<% if (photos.length) { %>
-<section class="sec">
+<section class="sec sec--work">
   <div class="wrap">
-    <div class="sec__head"><p class="eyebrow">Recent work</p><h2>From jobs around the Cape</h2></div>
-    <div class="gallery"><% photos.forEach(function (f) { %><img src="/images/projects/<%= f %>" alt="Shea Land Management project on Cape Cod" loading="lazy"><% }) %></div>
+    <div class="sec__head sec__head--row">
+      <div><p class="eyebrow">Recent work</p><h2>Built by us, around the Cape</h2></div>
+      <a class="more" href="/our-work">See all our work &rarr;</a>
+    </div>
+    <%- include('partials/workgrid', { items: photos, workCls: 'work--home' }) %>
   </div>
 </section>
-<% } %>
 
 <section class="sec sec--map">
   <div class="sec__topo"><%- topo.band %></div>

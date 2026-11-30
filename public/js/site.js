@@ -24,6 +24,28 @@
     f.addEventListener('focusin', function () { if (!started) { started = true; send('form_start'); } });
   });
 
+  // Photo lightbox and gallery filters
+  var lb = document.getElementById('lb');
+  if (lb && lb.showModal) {
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('[data-lightbox]');
+      if (a) {
+        e.preventDefault();
+        lb.querySelector('img').src = a.href;
+        lb.querySelector('img').alt = a.getAttribute('data-title') || '';
+        lb.querySelector('p').textContent = a.getAttribute('data-title') || '';
+        lb.showModal();
+      } else if (e.target === lb || e.target.closest('.lb__x')) { lb.close(); }
+    });
+  }
+  document.querySelectorAll('.filters button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = b.getAttribute('data-filter');
+      document.querySelectorAll('.filters button').forEach(function (x) { x.classList.toggle('is-on', x === b); });
+      document.querySelectorAll('.work__item').forEach(function (it) { it.hidden = !!f && it.getAttribute('data-cat') !== f; });
+    });
+  });
+
   // Reveal sections as they scroll in
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {

@@ -1,0 +1,13 @@
+<%- include('partials/head') %>
+<%- include('partials/pagehead', { crumbs: [['Home', '/'], ['Our Work']], h1: 'Our work', lead: 'Real jobs by Shea Land Management around Cape Cod. Tap any photo to see it larger.' }) %>
+<section class="sec">
+  <div class="wrap">
+    <div class="filters" role="group" aria-label="Filter photos by type">
+      <button type="button" class="is-on" data-filter="">All</button>
+      <% cats.forEach(function (c) { %><button type="button" data-filter="<%= c %>"><%= c %></button><% }) %>
+    </div>
+    <%- include('partials/workgrid', { items: projects }) %>
+  </div>
+</section>
+<div id="quote"><%- include('partials/cta', { ctaTitle: 'See something you want at your place?' }) %></div>
+<%- include('partials/foot') %>

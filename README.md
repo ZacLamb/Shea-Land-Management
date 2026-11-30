@@ -10,6 +10,7 @@ Node/Express + EJS site for Shea Land Management (East Sandwich, MA). Deploys on
 | Service pages | `/services/<service>` | 4 |
 | Town pages | `/service-areas/<town>-ma` | 15 |
 | Service-by-town pages (programmatic SEO) | `/services/<service>/<town>-ma` | 60 |
+| Our work gallery | `/our-work` | 48 job photos |
 | Instant estimate tool | `/estimate` | 6 project types |
 | Articles | `/articles`, `/articles/<slug>` | 5 starter articles + weekly |
 | SEO plumbing | `/sitemap.xml`, `/robots.txt`, JSON-LD on every page type | |
@@ -19,9 +20,9 @@ Edit those files to change copy. Add a town or service there and its pages, link
 
 Instant estimate tool: prices live in `data/quote.js` as low/high ranges per unit, with a minimum per project and access multipliers. The numbers there are starting ballparks, not the owner's prices: confirm them with him before launch. Estimates submitted through the tool reach GHL tagged `instant-estimate` with the selections and the range shown in the contact note.
 
-Site photos: the six photos (hero, one per service, stone detail) are downloaded into `public/images/site/` during the build by `scripts/fetch-images.js`. To replace one with a real job photo, upload a file with the same name (`hero.jpg`, `hardscaping.jpg`, `clearing.jpg`, `landscaping.jpg`, `tree.jpg`, `stone.jpg`) to that folder.
-
-Job photos: upload `.jpg`, `.png` or `.webp` files to `public/images/projects/` and a "Recent work" gallery appears on the home page.
+Photos: every photo on the site is one of Shea Land Management's own job photos, resized and stripped of location data.
+- `public/images/site/` holds the six fixed slots: `hero.jpg`, `hardscaping.jpg`, `clearing.jpg`, `landscaping.jpg`, `tree.jpg`, `stone.jpg`. Replace a file with the same name to swap one.
+- `public/images/projects/` holds the gallery. Each photo has a large file and a `-sm` thumbnail, and is listed in `data/projects.js` with a category, a service and a caption. The first 8 in that list show on the home page, the `/our-work` page shows all of them, and each service page shows the ones tagged with that service.
 
 ## Railway variables
 

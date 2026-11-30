@@ -16,6 +16,8 @@ const topo = require('./lib/topo');
 const ghl = require('./lib/ghl');
 const quote = require('./data/quote');
 const capeMap = require('./lib/capemap');
+const projects = require('./data/projects');
+const workFor = (key, n) => projects.filter((p) => p.service === key).slice(0, n);
 
 const app = express();
 app.set('trust proxy', true);
@@ -26,15 +28,6 @@ app.use(compression());
 app.use(express.static(path.join(__dirname, 'public'), { maxAge: '7d' }));
 app.use(express.urlencoded({ extended: false, limit: '50kb' }));
 app.use(express.json({ limit: '300kb' }));
-
-// Job photos: drop .jpg/.png/.webp files into public/images/projects and they
-// appear in the "Recent work" section on the home page.
-function projectPhotos() {
-  try {
-    return fs.readdirSync(path.join(__dirname, 'public/images/projects'))
-      .filter((f) => /\.(jpe?g|png|webp)$/i.test(f)).sort().slice(0, 12);
-  } catch { return []; }
-}
 
 // Site photos live in public/images/site (see scripts/fetch-images.js).
 let picsCache = { at: 0, pics: {} };
@@ -69,7 +62,7 @@ const adminOk = (req) => process.env.ADMIN_KEY && (req.query.key === process.env
 app.get('/', async (req, res) => {
   const pics = res.locals.pics;
   const posts = (await articles.all()).slice(0, 3).map((p) => ({ ...p, img: pics[(content.serviceBySlug(p.service) || {}).key] }));
-  res.render('home', { posts, photos: projectPhotos(), schema: [content.businessSchema(res.locals.baseUrl)] });
+  res.render('home', { posts, photos: projects.slice(0, 8), schema: [content.businessSchema(res.locals.baseUrl)] });
 });
 
 app.get('/services', (req, res) => res.render('services', {
@@ -81,7 +74,7 @@ app.get('/services/:service', (req, res, next) => {
   const service = content.serviceBySlug(req.params.service);
   if (!service) return next();
   res.render('service', {
-    service,
+    service, work: workFor(service.key, 6),
     title: `${service.name} on Cape Cod | ${site.name}`,
     description: `${service.summary} Serving all 15 Cape Cod towns from ${site.base}.`,
     schema: [content.faqSchema(service.faqs), content.crumbs(res.locals.baseUrl, [['Home', '/'], ['Services', '/services'], [service.name, `/services/${service.slug}`]])]
@@ -94,7 +87,7 @@ app.get('/services/:service/:town', (req, res, next) => {
   if (!service || !town) return next();
   const page = content.serviceTown(service, town);
   res.render('service-town', {
-    service, town, page, title: page.title, description: page.description,
+    service, town, page, work: workFor(service.key, 3), title: page.title, description: page.description,
     schema: [content.faqSchema(page.faqs), content.crumbs(res.locals.baseUrl, [['Home', '/'], [service.name, `/services/${service.slug}`], [town.name, `/services/${service.slug}/${town.slug}`]])]
   });
 });
@@ -145,6 +138,12 @@ app.get('/contact', (req, res) => res.render('contact', {
   title: `Request a Free Quote | ${site.name}`,
   description: `Tell ${site.name} about your patio, wall, clearing, landscaping or tree project and get a written quote.`,
   error: req.query.error || '', prefill: { service: req.query.service || '', town: req.query.town || '' }
+}));
+
+app.get('/our-work', (req, res) => res.render('work', {
+  projects, cats: [...new Set(projects.map((p) => p.cat))],
+  title: `Our Work: Patios, Walls, Walkways & Site Work on Cape Cod | ${site.name}`,
+  description: `Photos of real ${site.name} jobs: bluestone and paver patios, fieldstone walls, granite steps, cobblestone aprons, fireplaces, clearing and stump removal.`
 }));
 
 app.get('/estimate', (req, res) => res.render('estimate', {
@@ -226,7 +225,7 @@ app.post('/api/articles/generate', async (req, res) => {
 app.get('/robots.txt', (req, res) => res.type('text/plain').send(`User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api\nDisallow: /thank-you\nSitemap: ${res.locals.baseUrl}/sitemap.xml\n`));
 
 app.get('/sitemap.xml', async (req, res) => {
-  const urls = ['/', '/services', '/service-areas', '/estimate', '/articles', '/about', '/contact'];
+  const urls = ['/', '/services', '/service-areas', '/our-work', '/estimate', '/articles', '/about', '/contact'];
   services.forEach((s) => urls.push(`/services/${s.slug}`));
   towns.forEach((t) => urls.push(`/service-areas/${t.slug}`));
   services.forEach((s) => towns.forEach((t) => urls.push(`/services/${s.slug}/${t.slug}`)));

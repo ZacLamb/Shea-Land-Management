@@ -3,7 +3,7 @@
 <section class="sec">
   <div class="wrap split split--wide">
     <div class="prose">
-      <% if (pics[service.key]) { %><img class="shot" src="<%= pics[service.key] %>" alt="<%= service.short %> on a Cape Cod property" width="1200" height="800"><% } %>
+      <% if (pics[service.key]) { %><img class="shot" src="<%= pics[service.key] %>" alt="<%= service.short %> by Shea Land Management on Cape Cod" width="1200" height="800"><% } %>
       <% page.paragraphs.forEach(function (p) { %><p><%= p %></p><% }) %>
       <h2><%= service.short %> services in <%= town.name %></h2>
       <div class="items">
@@ -25,6 +25,17 @@
     </aside>
   </div>
 </section>
+<% if (work.length) { %>
+<section class="sec sec--work">
+  <div class="wrap">
+    <div class="sec__head sec__head--row">
+      <div><p class="eyebrow">Our work</p><h2>Recent <%= service.short.toLowerCase() %> jobs</h2></div>
+      <a class="more" href="/our-work">See all our work &rarr;</a>
+    </div>
+    <%- include('partials/workgrid', { items: work }) %>
+  </div>
+</section>
+<% } %>
 <section class="sec sec--sand">
   <div class="wrap narrow">
     <div class="sec__head"><p class="eyebrow">Questions</p><h2><%= service.short %> in <%= town.name %>: common questions</h2></div>
