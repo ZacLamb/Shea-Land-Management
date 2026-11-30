@@ -1,6 +1,23 @@
 <%- include('partials/head') %>
-<%- include('partials/pagehead', { crumbs: [['Home', '/'], ['Our Work']], h1: 'Our work', lead: 'Real jobs by Shea Land Management around Cape Cod. Tap any photo to see it larger.' }) %>
-<section class="sec">
+<%- include('partials/pagehead', { crumbs: [['Home', '/'], ['Our Work']], h1: 'Our work', lead: 'Real jobs by Shea Land Management around Cape Cod. ' + projects.length + ' photos and a few clips from the job site. Tap any photo to see it larger.' }) %>
+<% if (videos.length) { %>
+<section class="sec sec--clips">
+  <div class="wrap">
+    <h2 class="clips__h">On the job</h2>
+    <div class="clips">
+      <% videos.forEach(function (v) { %>
+      <figure class="clip">
+        <video controls muted playsinline preload="none" poster="/videos/<%= v.file %>.jpg" width="<%= v.w %>" height="<%= v.h %>">
+          <source src="/videos/<%= v.file %>.mp4" type="video/mp4">
+        </video>
+        <figcaption><%= v.title %></figcaption>
+      </figure>
+      <% }) %>
+    </div>
+  </div>
+</section>
+<% } %>
+<section class="sec sec--photos">
   <div class="wrap">
     <div class="filters" role="group" aria-label="Filter photos by type">
       <button type="button" class="is-on" data-filter="">All</button>

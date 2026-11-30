@@ -17,6 +17,7 @@ const ghl = require('./lib/ghl');
 const quote = require('./data/quote');
 const capeMap = require('./lib/capemap');
 const projects = require('./data/projects');
+const videos = require('./data/videos');
 const workFor = (key, n) => projects.filter((p) => p.service === key).slice(0, n);
 
 const app = express();
@@ -141,7 +142,7 @@ app.get('/contact', (req, res) => res.render('contact', {
 }));
 
 app.get('/our-work', (req, res) => res.render('work', {
-  projects, cats: [...new Set(projects.map((p) => p.cat))],
+  projects, videos, cats: [...new Set(projects.map((p) => p.cat))],
   title: `Our Work: Patios, Walls, Walkways & Site Work on Cape Cod | ${site.name}`,
   description: `Photos of real ${site.name} jobs: bluestone and paver patios, fieldstone walls, granite steps, cobblestone aprons, fireplaces, clearing and stump removal.`
 }));
