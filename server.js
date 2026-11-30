@@ -63,7 +63,7 @@ const adminOk = (req) => process.env.ADMIN_KEY && (req.query.key === process.env
 app.get('/', async (req, res) => {
   const pics = res.locals.pics;
   const posts = (await articles.all()).slice(0, 3).map((p) => ({ ...p, img: pics[(content.serviceBySlug(p.service) || {}).key] }));
-  res.render('home', { posts, photos: projects.slice(0, 8), schema: [content.businessSchema(res.locals.baseUrl)] });
+  res.render('home', { posts, photos: projects.slice(0, 8), workCount: projects.length, schema: [content.businessSchema(res.locals.baseUrl)] });
 });
 
 app.get('/services', (req, res) => res.render('services', {
