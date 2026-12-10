@@ -1,5 +1,5 @@
 <%- include('partials/head') %>
-<%- include('partials/pagehead', { crumbs: [['Home', '/'], ['Service Areas', '/service-areas'], [town.name + ', MA']], h1: 'Land & landscape contractor in ' + town.name + ', MA', lead: town.about }) %>
+<%- include('partials/pagehead', { crumbs: [['Home', '/'], ['Service Areas', '/service-areas'], [town.name + ', MA']], h1: 'Hardscaping & land clearing in ' + town.name + ', MA', lead: town.about }) %>
 <section class="sec">
   <div class="wrap split split--wide">
     <div class="prose">
@@ -23,7 +23,7 @@
       <h2>Villages & neighborhoods</h2>
       <ul class="chips"><% town.villages.forEach(function (v) { %><li><%= v %></li><% }) %></ul>
       <h2>Nearby towns</h2>
-      <ul class="links"><% near.forEach(function (n) { %><li><a href="/service-areas/<%= n.slug %>"><%= n.name %>, MA</a></li><% }) %><li><a href="/service-areas">All 15 towns</a></li></ul>
+      <ul class="links"><% near.forEach(function (n) { %><li><a href="/service-areas/<%= n.slug %>"><%= n.name %>, MA</a></li><% }) %><li><a href="/service-areas">All towns we serve</a></li></ul>
     </aside>
   </div>
 </section>

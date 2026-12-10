@@ -2,28 +2,24 @@
 <%
   var blurb = {
     hardscaping: 'Patios, walkways, walls, steps, fireplaces and stone veneer.',
-    clearing: 'Lots cleared, stumps pulled, grading and base prep.',
-    landscaping: 'Lawns, planting beds, edging and seasonal care.',
-    tree: 'Removals, storm cleanup and stump removal.'
+    clearing: 'Lots cleared, stumps pulled, grading and base prep.'
   };
   var icon = {
     hardscaping: '<path d="M3 6h8v5H3zM13 6h8v5h-8zM3 13h5v5H3zM10 13h8v5h-8zM20 13h1v5h-1z"/>',
-    clearing: '<path d="M3 19h18M5 19l4-8 3 4 2-3 5 7M14 5l3 3M17 5l-3 3"/>',
-    landscaping: '<path d="M12 21V11M12 11c0-4 3-7 8-7 0 5-3 8-8 7zM12 14c0-3-2-5-7-5 0 4 3 6 7 5z"/>',
-    tree: '<path d="M12 21v-6M12 3l6 8h-3l4 5H5l4-5H6z"/>'
+    clearing: '<path d="M3 19h18M5 19l4-8 3 4 2-3 5 7M14 5l3 3M17 5l-3 3"/>'
   };
 %>
 <section class="hero hero--photo">
   <% if (pics.hero) { %><div class="hero__img" style="background-image:url(<%= pics.hero %>)"></div><% } %>
   <div class="wrap hero__in">
     <div class="hero__copy">
-      <p class="kicker">Cape Cod hardscaping, land clearing &amp; landscaping</p>
+      <p class="kicker">Cape Cod hardscaping, masonry &amp; land clearing</p>
       <h1>Stone work and land work, built to last on Cape Cod</h1>
-      <p class="hero__lead">Shea Land Management builds patios and walls, clears and grades land, installs landscapes and takes down trees, from the Canal to Provincetown.</p>
+      <p class="hero__lead">Shea Land Management builds patios, walkways, walls and stone work, and clears and grades land, from the Canal to Harwich and Brewster.</p>
       <ul class="ticks">
         <li>Free written quotes</li>
-        <li>All 15 Cape towns</li>
-        <li>One crew, four trades</li>
+        <li>Upper, Mid &amp; Lower Cape</li>
+        <li>Stone work and site work, one crew</li>
       </ul>
       <div class="hero__btns">
         <a class="btn btn--clay btn--lg" href="/contact" data-track="cta_click" data-label="hero">Get a Free Quote <span aria-hidden="true">&rsaquo;</span></a>
@@ -33,7 +29,7 @@
   </div>
 </section>
 
-<section class="strip">
+<section class="strip strip--two">
   <div class="wrap strip__in">
     <% services.forEach(function (s) { %>
     <a class="strip__card" href="/services/<%= s.slug %>">
@@ -49,17 +45,17 @@
   <div class="wrap why">
     <div class="why__media">
       <img src="<%= pics.hardscaping || pics.stone %>" alt="Stone patio and wall built by Shea Land Management" width="1500" height="1125" loading="lazy">
-      <span class="why__badge"><b>15 Towns</b><small>Serving Cape Cod</small></span>
+      <span class="why__badge"><b><%= towns.length %> Towns</b><small>Serving Cape Cod</small></span>
     </div>
     <div class="why__body">
       <p class="eyebrow">About our company</p>
       <h2>Why choose Shea Land Management?</h2>
-      <p>Cape Cod is sand, salt and wind. Patios settle when the base is thin, plants burn when they face the water, and plenty of lots sit near a wetland buffer. We plan every job around that.</p>
+      <p>Cape Cod is sand, salt and wind. Patios settle when the base is thin, walls lean without drainage behind them, and plenty of lots sit near a wetland buffer. We plan every job around that.</p>
       <ul class="checks">
         <li><b>Proper base work.</b><span>Excavated, compacted in lifts and pitched for drainage under every patio, walk and wall.</span></li>
         <li><b>Local rules in mind.</b><span>We flag Conservation Commission and historic district questions at the first visit, not after work starts.</span></li>
         <li><b>Clear written quotes.</b><span>You see what is included, what it costs and when we expect to start.</span></li>
-        <li><b>One contractor, four trades.</b><span>We clear it, grade it, build the stone work and plant it, so nothing falls between crews.</span></li>
+        <li><b>Site work and stone work together.</b><span>We clear it, grade it and build the stone work, so nothing falls between crews.</span></li>
         <li><b>Clean sites.</b><span>Debris hauled, lawns raked out, and a walkthrough before we call a job finished.</span></li>
       </ul>
     </div>
@@ -68,8 +64,8 @@
 
 <section class="band">
   <div class="wrap band__in">
-    <div><b>4</b><span>Trades, one crew</span></div>
-    <div><b>15</b><span>Cape Cod towns served</span></div>
+    <div><b><%= towns.length %></b><span>Cape Cod towns served</span></div>
+    <div><b>30 sec</b><span>Instant ballpark estimate</span></div>
     <div><b><%= workCount %>+</b><span>Job photos in our gallery</span></div>
     <div><b>Free</b><span>Written quotes</span></div>
   </div>
@@ -79,10 +75,10 @@
   <div class="wrap">
     <div class="sec__head sec__head--center">
       <p class="eyebrow">What we do</p>
-      <h2>Hardscaping, clearing, landscaping and tree work</h2>
-      <p>Most properties need more than one trade. Pick a service to see how we handle it and what it takes on Cape Cod ground.</p>
+      <h2>Hardscaping, masonry and land clearing</h2>
+      <p>Pick a service to see how we handle it and what it takes on Cape Cod ground.</p>
     </div>
-    <div class="scards">
+    <div class="scards scards--two">
       <% services.forEach(function (s) { %>
       <a class="scard" href="/services/<%= s.slug %>">
         <% if (pics[s.key]) { %><img src="<%= pics[s.key] %>" alt="" width="1500" height="1000" loading="lazy"><% } %>
@@ -132,7 +128,7 @@
   <div class="wrap">
     <div class="sec__head sec__head--light">
       <p class="eyebrow eyebrow--light">Where we work</p>
-      <h2>Every town on Cape Cod</h2>
+      <h2>Upper, Mid and Lower Cape</h2>
       <p>Based in <%= site.base %>. Tap your town to see what we do there.</p>
     </div>
     <%- include('partials/capemap') %>

@@ -39,53 +39,6 @@ module.exports = [
 <p>Freshly cleared Cape soil is mostly sand. If the goal is lawn, plan on grading and several inches of loam. If the goal is a house site, rough grading and access for the next contractor are what matter.</p>`
   },
   {
-    slug: 'when-to-remove-a-tree-near-your-house',
-    title: 'Six signs a tree near your house should come down',
-    excerpt: 'Pitch pines and oaks give plenty of warning before they fail. Here is what to look for after a windy winter.',
-    published_at: '2026-10-20',
-    service: 'tree-services',
-    body_html: `
-<p>Trees rarely fall without warning. The trouble is that the warnings are easy to miss if you are not looking for them. Walk your property after the leaves drop and again after any big storm, and check for these.</p>
-<ol>
-<li><strong>A dead top or large dead limbs.</strong> Dead wood over a roof, driveway or play area is the most common hazard.</li>
-<li><strong>A new lean.</strong> A tree that has always leaned is one thing. A tree that leans more than it did last year is another.</li>
-<li><strong>Soil lifting or cracking at the base.</strong> This means the root plate is moving.</li>
-<li><strong>Cracks or cavities in the trunk.</strong> Especially where two large stems meet.</li>
-<li><strong>Mushrooms or fungus at the base.</strong> Often a sign of root or butt rot.</li>
-<li><strong>Heavy needle or leaf loss.</strong> Pitch pines that brown out from salt, drought or beetles can die quickly.</li>
-</ol>
-<h2>Removal or pruning?</h2>
-<p>Not every problem tree has to go. Removing dead wood and thinning the crown can lower the risk and keep the shade. When the trunk or roots are compromised and the tree can reach a building, removal is the safer call.</p>
-<h2>Do not forget the stump</h2>
-<p>Grinding the stump at the same visit costs less than bringing a machine back later, and it lets you replant or lay lawn right away.</p>`
-  },
-  {
-    slug: 'best-plants-cape-cod-salt-wind',
-    title: 'Plants that hold up to Cape Cod salt, sand and wind',
-    excerpt: 'The right plant list saves water, money and replacements. These are the reliable ones for exposed Cape properties.',
-    published_at: '2026-10-13',
-    service: 'landscaping',
-    body_html: `
-<p>Garden center tags do not tell you how a plant handles a January gale off the water or six dry weeks in sand. On the Cape, those are the tests that count.</p>
-<h2>Shrubs</h2>
-<ul>
-<li><strong>Bayberry</strong> and <strong>beach plum</strong>: native, salt-tolerant and happy in poor soil.</li>
-<li><strong>Rosa rugosa</strong>: the classic beach rose, tough in full exposure.</li>
-<li><strong>Inkberry</strong>: a native evergreen that stands in for boxwood.</li>
-<li><strong>Hydrangea</strong>: the Cape signature. Give it some shelter and afternoon shade where you can.</li>
-</ul>
-<h2>Grasses and perennials</h2>
-<ul>
-<li><strong>Switchgrass</strong> and <strong>little bluestem</strong> for movement and winter interest.</li>
-<li><strong>Catmint, Russian sage and sedum</strong> for long bloom on little water.</li>
-<li><strong>Daylilies</strong> for sheer reliability.</li>
-</ul>
-<h2>Trees</h2>
-<p><strong>Eastern red cedar</strong> takes wind and salt better than almost anything. <strong>American holly</strong> and <strong>pitch pine</strong> are native and well suited. Japanese black pine was once the default but has suffered badly from pests and is no longer a safe bet.</p>
-<h2>Soil first</h2>
-<p>Even tough plants establish faster when compost is worked into the planting area and a layer of mulch holds moisture through the first two summers.</p>`
-  },
-  {
     slug: 'retaining-wall-or-regrade-sloped-yard',
     title: 'Retaining wall or regrade? Getting usable space out of a sloped yard',
     excerpt: 'A slope can be fixed with stone, with soil, or with both. Cost, drainage and permits decide which.',

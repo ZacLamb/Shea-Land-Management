@@ -4,7 +4,7 @@ const phone = (process.env.BUSINESS_PHONE || '').trim();
 module.exports = {
   name: 'Shea Land Management',
   legalName: 'Shea Land Management LLC',
-  tagline: 'Hardscaping, land clearing, landscaping and tree work across Cape Cod',
+  tagline: 'Hardscaping, masonry, land clearing and site work on Cape Cod',
   base: 'East Sandwich',
   state: 'MA',
   zip: '02537',

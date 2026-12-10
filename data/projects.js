@@ -1,6 +1,6 @@
 // Job photos from Shea Land Management's own work. Order here is the order on the site.
 // To add one: put <name>.jpg (about 1500px) and <name>-sm.jpg (about 720px) in public/images/projects
-// and add a line below. `service` is hardscaping, clearing, landscaping or tree.
+// and add a line below. `service` is hardscaping or clearing.
 module.exports = [
   {
     "file": "fire-pit-patio-stone-wall",
@@ -21,7 +21,7 @@ module.exports = [
   {
     "file": "fieldstone-wall-plantings",
     "cat": "Walls & Steps",
-    "service": "landscaping",
+    "service": "hardscaping",
     "title": "Fieldstone retaining wall with planting bed and lawn",
     "w": 1500,
     "h": 923
@@ -29,7 +29,7 @@ module.exports = [
   {
     "file": "bluestone-front-walk-new-home",
     "cat": "Walkways",
-    "service": "landscaping",
+    "service": "hardscaping",
     "title": "Bluestone front walk and new lawn",
     "w": 1500,
     "h": 1125
@@ -60,7 +60,7 @@ module.exports = [
   },
   {
     "file": "brush-clearing-excavator",
-    "cat": "Site Work & Trees",
+    "cat": "Site Work & Clearing",
     "service": "clearing",
     "title": "Clearing brush and trees with the excavator",
     "w": 1125,
@@ -181,7 +181,7 @@ module.exports = [
   {
     "file": "bluestone-walk-cobble-edge",
     "cat": "Walkways",
-    "service": "landscaping",
+    "service": "hardscaping",
     "title": "Bluestone walkway with cobblestone edging through lawn",
     "w": 1500,
     "h": 1242
@@ -197,7 +197,7 @@ module.exports = [
   {
     "file": "winding-paver-walk",
     "cat": "Walkways",
-    "service": "landscaping",
+    "service": "hardscaping",
     "title": "Winding paver walk with cobblestone apron",
     "w": 1500,
     "h": 943
@@ -213,7 +213,7 @@ module.exports = [
   {
     "file": "stone-walk-picket-fence",
     "cat": "Walkways",
-    "service": "landscaping",
+    "service": "hardscaping",
     "title": "Stone walk with cobblestone edge and new planting",
     "w": 1500,
     "h": 996
@@ -221,7 +221,7 @@ module.exports = [
   {
     "file": "flagstone-garden-path",
     "cat": "Walkways",
-    "service": "landscaping",
+    "service": "hardscaping",
     "title": "Flagstone garden path with plantings",
     "w": 1500,
     "h": 1125
@@ -253,7 +253,7 @@ module.exports = [
   {
     "file": "stone-walls-gravel-drive",
     "cat": "Walls & Steps",
-    "service": "landscaping",
+    "service": "hardscaping",
     "title": "Fieldstone walls and planting beds along a gravel drive",
     "w": 1500,
     "h": 930
@@ -261,7 +261,7 @@ module.exports = [
   {
     "file": "stone-planter-wall",
     "cat": "Walls & Steps",
-    "service": "landscaping",
+    "service": "hardscaping",
     "title": "Stone planter wall with grasses",
     "w": 1500,
     "h": 773
@@ -340,7 +340,7 @@ module.exports = [
   },
   {
     "file": "excavator-site-work",
-    "cat": "Site Work & Trees",
+    "cat": "Site Work & Clearing",
     "service": "clearing",
     "title": "Site work at the edge of a lawn",
     "w": 1125,
@@ -348,7 +348,7 @@ module.exports = [
   },
   {
     "file": "cleared-woodland-edge",
-    "cat": "Site Work & Trees",
+    "cat": "Site Work & Clearing",
     "service": "clearing",
     "title": "Cleared and graded woodland edge",
     "w": 1125,
@@ -356,7 +356,7 @@ module.exports = [
   },
   {
     "file": "excavation-footing",
-    "cat": "Site Work & Trees",
+    "cat": "Site Work & Clearing",
     "service": "clearing",
     "title": "Excavating for a wall footing",
     "w": 915,
@@ -364,24 +364,24 @@ module.exports = [
   },
   {
     "file": "stump-removal-excavator",
-    "cat": "Site Work & Trees",
-    "service": "tree",
+    "cat": "Site Work & Clearing",
+    "service": "clearing",
     "title": "Pulling a stump with the excavator",
     "w": 1125,
     "h": 1500
   },
   {
     "file": "stump-root-ball",
-    "cat": "Site Work & Trees",
-    "service": "tree",
+    "cat": "Site Work & Clearing",
+    "service": "clearing",
     "title": "Stump and root ball removed",
     "w": 1125,
     "h": 1500
   },
   {
     "file": "stump-removal-roadside",
-    "cat": "Site Work & Trees",
-    "service": "tree",
+    "cat": "Site Work & Clearing",
+    "service": "clearing",
     "title": "Stump removal near the road",
     "w": 1125,
     "h": 1500
@@ -389,7 +389,7 @@ module.exports = [
   {
     "file": "stepping-stone-path",
     "cat": "Walkways",
-    "service": "landscaping",
+    "service": "hardscaping",
     "title": "Bluestone stepping-stone path across a lawn",
     "w": 1050,
     "h": 1400
@@ -419,14 +419,6 @@ module.exports = [
     "h": 1208
   },
   {
-    "file": "waterfront-lawn",
-    "cat": "Landscaping",
-    "service": "landscaping",
-    "title": "Waterfront lawn",
-    "w": 1050,
-    "h": 1400
-  },
-  {
     "file": "stone-chimney",
     "cat": "Veneer & Chimneys",
     "service": "hardscaping",
@@ -448,14 +440,6 @@ module.exports = [
     "service": "hardscaping",
     "title": "Fieldstone veneer on a new home",
     "w": 1231,
-    "h": 1400
-  },
-  {
-    "file": "lawn-front-entry",
-    "cat": "Landscaping",
-    "service": "landscaping",
-    "title": "New lawn at a front entry",
-    "w": 1046,
     "h": 1400
   },
   {
@@ -508,23 +492,23 @@ module.exports = [
   },
   {
     "file": "stump-dig-out",
-    "cat": "Site Work & Trees",
-    "service": "tree",
+    "cat": "Site Work & Clearing",
+    "service": "clearing",
     "title": "Digging out a stump",
     "w": 1050,
     "h": 1400
   },
   {
     "file": "root-ball-removed",
-    "cat": "Site Work & Trees",
-    "service": "tree",
+    "cat": "Site Work & Clearing",
+    "service": "clearing",
     "title": "Stump and root ball removed",
     "w": 1050,
     "h": 1400
   },
   {
     "file": "brush-stump-haul-off",
-    "cat": "Site Work & Trees",
+    "cat": "Site Work & Clearing",
     "service": "clearing",
     "title": "Hauling off brush and stumps",
     "w": 1050,
@@ -540,8 +524,8 @@ module.exports = [
   },
   {
     "file": "stump-dug-out",
-    "cat": "Site Work & Trees",
-    "service": "tree",
+    "cat": "Site Work & Clearing",
+    "service": "clearing",
     "title": "Stump dug out for removal",
     "w": 1050,
     "h": 1400
@@ -636,16 +620,16 @@ module.exports = [
   },
   {
     "file": "stump-removal-house",
-    "cat": "Site Work & Trees",
-    "service": "tree",
+    "cat": "Site Work & Clearing",
+    "service": "clearing",
     "title": "Stump removal beside a house",
     "w": 1050,
     "h": 1400
   },
   {
     "file": "uprooted-tree",
-    "cat": "Site Work & Trees",
-    "service": "tree",
+    "cat": "Site Work & Clearing",
+    "service": "clearing",
     "title": "Pulling an uprooted tree",
     "w": 1050,
     "h": 1400
@@ -684,8 +668,8 @@ module.exports = [
   },
   {
     "file": "tree-removal-excavator",
-    "cat": "Site Work & Trees",
-    "service": "tree",
+    "cat": "Site Work & Clearing",
+    "service": "clearing",
     "title": "Taking down a tree with the excavator",
     "w": 1050,
     "h": 1400
@@ -751,30 +735,6 @@ module.exports = [
     "cat": "Driveways",
     "service": "hardscaping",
     "title": "Gravel driveway with cobblestone edge",
-    "w": 1050,
-    "h": 1400
-  },
-  {
-    "file": "flagstone-path-cobble-edge",
-    "cat": "Walkways",
-    "service": "landscaping",
-    "title": "Flagstone path with cobble edging",
-    "w": 1050,
-    "h": 1400
-  },
-  {
-    "file": "brick-flagstone-front-walk",
-    "cat": "Walkways",
-    "service": "landscaping",
-    "title": "Brick and flagstone front walk",
-    "w": 1050,
-    "h": 1400
-  },
-  {
-    "file": "brick-flagstone-front-walk-2",
-    "cat": "Walkways",
-    "service": "landscaping",
-    "title": "Brick and flagstone front walk",
     "w": 1050,
     "h": 1400
   },
@@ -869,7 +829,7 @@ module.exports = [
   {
     "file": "gravel-court-bluestone-walk",
     "cat": "Driveways",
-    "service": "landscaping",
+    "service": "hardscaping",
     "title": "Gravel parking area with bluestone walk",
     "w": 1050,
     "h": 1400
@@ -908,7 +868,7 @@ module.exports = [
   },
   {
     "file": "slope-grading-excavator",
-    "cat": "Site Work & Trees",
+    "cat": "Site Work & Clearing",
     "service": "clearing",
     "title": "Grading a slope with the excavator",
     "w": 1050,
@@ -964,7 +924,7 @@ module.exports = [
   },
   {
     "file": "patio-base-prep",
-    "cat": "Site Work & Trees",
+    "cat": "Site Work & Clearing",
     "service": "clearing",
     "title": "Base prep for a new patio",
     "w": 1050,
@@ -1085,7 +1045,7 @@ module.exports = [
   {
     "file": "terraced-block-walls",
     "cat": "Walls & Steps",
-    "service": "landscaping",
+    "service": "hardscaping",
     "title": "Terraced block retaining walls",
     "w": 1400,
     "h": 996
@@ -1149,7 +1109,7 @@ module.exports = [
   {
     "file": "paver-patio-ornamental-grasses",
     "cat": "Patios",
-    "service": "landscaping",
+    "service": "hardscaping",
     "title": "Paver patio with ornamental grasses",
     "w": 1400,
     "h": 978
@@ -1268,24 +1228,24 @@ module.exports = [
   },
   {
     "file": "stump-excavation",
-    "cat": "Site Work & Trees",
-    "service": "tree",
+    "cat": "Site Work & Clearing",
+    "service": "clearing",
     "title": "Excavating a stump",
     "w": 1050,
     "h": 1400
   },
   {
     "file": "stump-excavation-2",
-    "cat": "Site Work & Trees",
-    "service": "tree",
+    "cat": "Site Work & Clearing",
+    "service": "clearing",
     "title": "Excavating a stump",
     "w": 1050,
     "h": 1400
   },
   {
     "file": "stump-excavation-3",
-    "cat": "Site Work & Trees",
-    "service": "tree",
+    "cat": "Site Work & Clearing",
+    "service": "clearing",
     "title": "Excavating a stump",
     "w": 1050,
     "h": 1400
@@ -1489,13 +1449,5 @@ module.exports = [
     "title": "Granite outdoor bar on a bluestone patio",
     "w": 1142,
     "h": 730
-  },
-  {
-    "file": "new-lawn",
-    "cat": "Landscaping",
-    "service": "landscaping",
-    "title": "New lawn",
-    "w": 1400,
-    "h": 1050
   }
 ];

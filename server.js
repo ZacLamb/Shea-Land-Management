@@ -35,7 +35,7 @@ let picsCache = { at: 0, pics: {} };
 function sitePhotos() {
   if (Date.now() - picsCache.at < 60000) return picsCache.pics;
   const pics = {};
-  for (const k of ['hero', 'hardscaping', 'clearing', 'landscaping', 'tree', 'stone']) {
+  for (const k of ['hero', 'hardscaping', 'clearing', 'stone']) {
     try { if (fs.statSync(path.join(__dirname, 'public/images/site', k + '.jpg')).size > 10000) pics[k] = `/images/site/${k}.jpg`; } catch { /* not there */ }
   }
   picsCache = { at: Date.now(), pics };
@@ -49,7 +49,7 @@ app.use((req, res, next) => {
     path: req.path,
     canonical: baseUrl + (req.path === '/' ? '/' : req.path.replace(/\/$/, '')),
     title: `${site.name} | ${site.tagline}`,
-    description: `${site.name} is a ${site.base}, MA contractor for patios, walls, land clearing, landscaping and tree work across all 15 Cape Cod towns. Request a free quote.`,
+    description: `${site.name} is a ${site.base}, MA contractor for patios, walls, masonry, land clearing and site work on the Upper, Mid and Lower Cape. Request a free quote.`,
     schema: [],
     list: content.list,
     year: new Date().getFullYear()
@@ -66,9 +66,15 @@ app.get('/', async (req, res) => {
   res.render('home', { posts, photos: projects.slice(0, 8), workCount: projects.length, schema: [content.businessSchema(res.locals.baseUrl)] });
 });
 
+// Pages removed when the service list and service area were narrowed.
+app.get(['/services/landscaping', '/services/tree-services', '/services/landscaping/:town', '/services/tree-services/:town'], (req, res) => res.redirect(301, '/services'));
+app.get('/service-areas/:town(chatham-ma|orleans-ma|eastham-ma|wellfleet-ma|truro-ma|provincetown-ma)', (req, res) => res.redirect(301, '/service-areas'));
+app.get('/services/:service/:town(chatham-ma|orleans-ma|eastham-ma|wellfleet-ma|truro-ma|provincetown-ma)', (req, res) => res.redirect(301, '/services/' + req.params.service));
+app.get('/articles/:slug(when-to-remove-a-tree-near-your-house|best-plants-cape-cod-salt-wind)', (req, res) => res.redirect(301, '/articles'));
+
 app.get('/services', (req, res) => res.render('services', {
   title: `Services | ${site.name}`,
-  description: `Hardscaping and masonry, land clearing and site work, landscape installation and tree work from ${site.name}, serving all of Cape Cod.`
+  description: `Hardscaping and masonry, and land clearing and site work, from ${site.name}, serving Cape Cod from Bourne to Harwich and Brewster.`
 }));
 
 app.get('/services/:service', (req, res, next) => {
@@ -77,7 +83,7 @@ app.get('/services/:service', (req, res, next) => {
   res.render('service', {
     service, work: workFor(service.key, 6),
     title: `${service.name} on Cape Cod | ${site.name}`,
-    description: `${service.summary} Serving all 15 Cape Cod towns from ${site.base}.`,
+    description: `${service.summary} Serving Cape Cod from ${site.base}.`,
     schema: [content.faqSchema(service.faqs), content.crumbs(res.locals.baseUrl, [['Home', '/'], ['Services', '/services'], [service.name, `/services/${service.slug}`]])]
   });
 });
@@ -94,8 +100,8 @@ app.get('/services/:service/:town', (req, res, next) => {
 });
 
 app.get('/service-areas', (req, res) => res.render('areas', {
-  title: `Service Areas: All 15 Cape Cod Towns | ${site.name}`,
-  description: `${site.name} serves every town on Cape Cod, from Bourne and Sandwich to Provincetown. Find your town.`
+  title: `Service Areas on Cape Cod | ${site.name}`,
+  description: `${site.name} works from Bourne and Falmouth out to Harwich and Brewster. Find your town.`
 }));
 
 app.get('/service-areas/:town', (req, res, next) => {
@@ -103,8 +109,8 @@ app.get('/service-areas/:town', (req, res, next) => {
   if (!town) return next();
   res.render('town', {
     town, near: town.near.map(content.townBySlug),
-    title: `Landscaping, Hardscaping & Land Clearing in ${town.name}, MA | ${site.name}`,
-    description: `Patios and walls, land clearing, landscaping and tree work in ${town.name}, MA, including ${content.list(town.villages.slice(0, 3))}. Request a free quote from ${site.name}.`,
+    title: `Hardscaping, Masonry & Land Clearing in ${town.name}, MA | ${site.name}`,
+    description: `Patios, walls, masonry and land clearing in ${town.name}, MA, including ${content.list(town.villages.slice(0, 3))}. Request a free quote from ${site.name}.`,
     schema: [content.crumbs(res.locals.baseUrl, [['Home', '/'], ['Service Areas', '/service-areas'], [town.name, `/service-areas/${town.slug}`]])]
   });
 });
@@ -112,7 +118,7 @@ app.get('/service-areas/:town', (req, res, next) => {
 app.get('/articles', async (req, res) => res.render('articles', {
   posts: await articles.all(),
   title: `Articles & Advice for Cape Cod Properties | ${site.name}`,
-  description: 'Practical advice on patios, walls, land clearing, planting and tree care for Cape Cod homeowners.'
+  description: 'Practical advice on patios, walls, masonry and land clearing for Cape Cod homeowners.'
 }));
 
 app.get('/articles/:slug', async (req, res, next) => {
@@ -132,12 +138,12 @@ app.get('/articles/:slug', async (req, res, next) => {
 
 app.get('/about', (req, res) => res.render('about', {
   title: `About ${site.name} | ${site.base}, Cape Cod`,
-  description: `${site.name} is a locally owned land and landscape contractor based in ${site.base}, MA, serving all of Cape Cod.`
+  description: `${site.name} is a locally owned hardscaping and land clearing contractor based in ${site.base}, MA, serving Cape Cod.`
 }));
 
 app.get('/contact', (req, res) => res.render('contact', {
   title: `Request a Free Quote | ${site.name}`,
-  description: `Tell ${site.name} about your patio, wall, clearing, landscaping or tree project and get a written quote.`,
+  description: `Tell ${site.name} about your patio, wall, masonry or clearing project and get a written quote.`,
   error: req.query.error || '', prefill: { service: req.query.service || '', town: req.query.town || '' }
 }));
 
@@ -149,8 +155,8 @@ app.get('/our-work', (req, res) => res.render('work', {
 
 app.get('/estimate', (req, res) => res.render('estimate', {
   quote,
-  title: `Instant Estimate: Patios, Walls, Clearing, Lawns & Tree Work | ${site.name}`,
-  description: `Get a ballpark price range in seconds for a patio, walkway, retaining wall, land clearing, new lawn or tree removal on Cape Cod from ${site.name}.`
+  title: `Instant Estimate: Patios, Walkways, Walls & Land Clearing | ${site.name}`,
+  description: `Get a ballpark price range in seconds for a patio, walkway, retaining wall or land clearing job on Cape Cod from ${site.name}.`
 }));
 
 app.get('/thank-you', (req, res) => res.render('thanks', { title: `Thank You | ${site.name}`, noindex: true }));

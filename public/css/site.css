@@ -518,3 +518,8 @@ h1 em,h2 em,.hero h1 em{font-style:normal;font-weight:800;color:var(--clay)}
   .strip__card{padding:24px 22px}
   .hero--photo .hero__btns .btn{width:100%}
 }
+
+/* two services */
+.strip--two .strip__in{grid-template-columns:repeat(2,1fr);max-width:820px}
+.scards--two{grid-template-columns:repeat(2,1fr);max-width:880px;margin-left:auto;margin-right:auto}
+@media (max-width:560px){.strip--two .strip__in,.scards--two{grid-template-columns:1fr}}
