@@ -256,7 +256,11 @@ cron.schedule(process.env.ARTICLE_CRON || '0 9 * * 2', () => {
   articles.generateNext().catch((e) => console.error('[articles]', e.message));
 }, { timezone: 'America/New_York' });
 
+// Backfilled articles, oldest first, one a week leading up to the weekly schedule.
+const BACKFILL_DATES = ['2026-09-29', '2026-10-13', '2026-10-20', '2026-11-10', '2026-11-17', '2026-11-24', '2026-12-01', '2026-12-08'];
+
 const port = process.env.PORT || 3000;
 db.init().catch((e) => console.error('[db] init failed', e.message)).finally(() => {
   app.listen(port, () => console.log(`${site.name} site listening on ${port}`));
+  articles.backfill(BACKFILL_DATES).catch((e) => console.error('[articles] backfill', e.message));
 });
