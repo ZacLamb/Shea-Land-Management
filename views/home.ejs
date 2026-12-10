@@ -22,9 +22,14 @@
         <li>Stone work and site work, one crew</li>
       </ul>
       <div class="hero__btns">
-        <a class="btn btn--clay btn--lg" href="/contact" data-track="cta_click" data-label="hero">Get a Free Quote <span aria-hidden="true">&rsaquo;</span></a>
+        <a class="btn btn--clay btn--lg hero__jump" href="#hero-quote" data-track="cta_click" data-label="hero">Get a Free Quote <span aria-hidden="true">&rsaquo;</span></a>
         <% if (site.phone) { %><a class="btn btn--ghost btn--lg" href="<%= site.phoneHref %>" data-track="call_click" data-label="hero">Call Now: <%= site.phone %> <span aria-hidden="true">&rsaquo;</span></a><% } else { %><a class="btn btn--ghost btn--lg" href="/estimate" data-track="cta_click" data-label="hero estimate">Instant Estimate <span aria-hidden="true">&rsaquo;</span></a><% } %>
       </div>
+    </div>
+    <div class="hero__form" id="hero-quote">
+      <h2>Get a free quote</h2>
+      <p>Tell us about the job and we will get back to you.</p>
+      <%- include('partials/form') %>
     </div>
   </div>
 </section>

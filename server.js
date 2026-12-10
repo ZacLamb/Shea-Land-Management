@@ -248,8 +248,8 @@ app.use((req, res) => res.status(404).render('404', { title: `Page Not Found | $
 app.use((err, req, res, next) => { console.error(err); res.status(500).send('Something went wrong. Please try again.'); });
 
 // ---------- Schedules (Eastern time) ----------
-// Daily report at 7:00 AM covering the previous day.
-cron.schedule(process.env.REPORT_CRON || '0 7 * * *', () => report.send().catch((e) => console.error('[report]', e.message)), { timezone: 'America/New_York' });
+// Weekly report every Monday at 7:00 AM covering the previous seven days.
+cron.schedule(process.env.REPORT_CRON || '0 7 * * 1', () => report.send().catch((e) => console.error('[report]', e.message)), { timezone: 'America/New_York' });
 // One new article every Tuesday at 9:00 AM, when an Anthropic key and database are present.
 cron.schedule(process.env.ARTICLE_CRON || '0 9 * * 2', () => {
   if (!process.env.ANTHROPIC_API_KEY || !db.enabled) return;
