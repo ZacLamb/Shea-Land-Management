@@ -179,7 +179,7 @@ app.post('/api/lead', async (req, res) => {
   let forwarded = false;
   if (ghl.enabled()) {
     try { forwarded = !!(await ghl.createLead(lead, res.locals.baseUrl)); }
-    catch (e) { console.error('[lead] GHL failed', e.message); }
+    catch (e) { console.error('[lead] GHL failed', e.message, '| Lead kept here so it is not lost:', JSON.stringify(lead)); }
   } else {
     console.log('[lead] GHL_API_KEY not set. Lead:', JSON.stringify(lead));
   }
