@@ -540,3 +540,9 @@ h1 em,h2 em,.hero h1 em{font-style:normal;font-weight:800;color:var(--clay)}
 }
 @media (max-width:520px){.hero__form .quote__row{grid-template-columns:1fr}}
 .hero__form .quote__row{align-items:end}
+
+/* v11: client logo */
+.brand img{height:70px;width:auto;display:block}
+.top__in{min-height:88px}
+.foot__brand img{height:auto;width:min(240px,100%);display:block}
+@media (max-width:560px){.brand img{height:54px}.top__in{min-height:72px}}
